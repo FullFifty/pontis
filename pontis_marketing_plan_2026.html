@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PONTIS — 2026 Go-To-Market Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --terra: #C4623A;
+    --teal: #4CC3C7;
+    --ink: #252A34;
+    --pink: #EE3665;
+    --ash: #EAEAEA;
+    --white: #FFFFFF;
+    --off: #F7F5F2;
+    --mid: #7A7A7A;
+    --light-rule: #E0DDD9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    background: var(--terra);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -80px;
+    width: 520px; height: 520px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: 60px; left: 40px;
+    width: 280px; height: 280px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .logo-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.18em;
+    color: var(--ink);
+    opacity: 0.8;
+  }
+
+  .cover-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: rgba(37,42,52,0.7);
+    text-transform: uppercase;
+  }
+
+  .cover-body {
+    padding-top: 80px;
+  }
+
+  .cover-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(37,42,52,0.65);
+    margin-bottom: 28px;
+  }
+
+  .cover-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 11vw, 140px);
+    line-height: 0.92;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+    margin-bottom: 48px;
+  }
+
+  .cover-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(37,42,52,0.75);
+    max-width: 480px;
+    line-height: 1.6;
+    border-left: 2px solid rgba(37,42,52,0.25);
+    padding-left: 20px;
+  }
+
+  .cover-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 60px;
+    border-top: 1px solid rgba(37,42,52,0.2);
+  }
+
+  .cover-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(37,42,52,0.55);
+    line-height: 1.8;
+  }
+
+  .cover-prepared {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(37,42,52,0.55);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* ── PAGE WRAPPER ── */
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 64px;
+  }
+
+  /* ── SECTION DIVIDERS ── */
+  .section-block {
+    margin-bottom: 80px;
+    padding-bottom: 80px;
+    border-bottom: 1px solid var(--light-rule);
+  }
+
+  .section-block:last-child {
+    border-bottom: none;
+  }
+
+  /* ── LABELS ── */
+  .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--light-rule);
+  }
+
+  /* ── HEADINGS ── */
+  h1.section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 0.95;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+    margin-bottom: 28px;
+  }
+
+  h2.sub-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 16px;
+    margin-top: 40px;
+  }
+
+  h3.minor-head {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mid);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+    margin-top: 28px;
+  }
+
+  p {
+    color: #4A4A4A;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.75;
+    margin-bottom: 14px;
+    max-width: 680px;
+  }
+
+  /* ── INTRO BLOCK ── */
+  .intro-bar {
+    background: var(--ink);
+    color: var(--white);
+    padding: 56px 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 0;
+  }
+
+  .intro-bar-left .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+
+  .intro-bar-left p {
+    color: rgba(255,255,255,0.75);
+    max-width: none;
+    font-size: 15px;
+  }
+
+  .intro-bar-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .big-stat {
+    margin-bottom: 24px;
+  }
+
+  .big-stat .val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 54px;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .big-stat .desc {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-top: 4px;
+  }
+
+  /* ── METRIC GRID ── */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin: 40px 0;
+    background: var(--light-rule);
+    border: 1px solid var(--light-rule);
+  }
+
+  .metric-cell {
+    background: var(--white);
+    padding: 28px 24px;
+  }
+
+  .metric-cell .val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .metric-cell .val.accent { color: var(--terra); }
+  .metric-cell .val.teal { color: var(--teal); }
+
+  .metric-cell .lab {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-top: 6px;
+  }
+
+  /* ── POSITIONING CARD ── */
+  .position-card {
+    background: var(--ink);
+    color: var(--white);
+    padding: 48px;
+    margin: 40px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .position-card::before {
+    content: '"';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px;
+    color: rgba(255,255,255,0.05);
+    position: absolute;
+    top: -30px; left: 20px;
+    line-height: 1;
+  }
+
+  .position-card .statement {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 24px;
+    max-width: 640px;
+  }
+
+  .position-card .statement strong {
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  .position-card .note {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ── TWO-COL LAYOUT ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin: 32px 0;
+  }
+
+  .two-col p { max-width: none; }
+
+  /* ── THREE-COL TIER GRID ── */
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--light-rule);
+    margin: 32px 0;
+  }
+
+  .tier-cell {
+    background: var(--white);
+    padding: 32px 28px;
+  }
+
+  .tier-cell.featured {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .tier-cell .tier-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 12px;
+  }
+
+  .tier-cell.featured .tier-tag { color: var(--teal); }
+
+  .tier-cell .tier-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    margin-bottom: 16px;
+  }
+
+  .tier-cell.featured .tier-name { color: var(--white); }
+
+  .tier-cell p {
+    font-size: 13px;
+    color: #5A5A5A;
+    line-height: 1.6;
+    max-width: none;
+  }
+
+  .tier-cell.featured p { color: rgba(255,255,255,0.7); }
+
+  .tier-cell ul {
+    list-style: none;
+    margin-top: 16px;
+  }
+
+  .tier-cell ul li {
+    font-size: 13px;
+    color: #5A5A5A;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--light-rule);
+    font-weight: 300;
+  }
+
+  .tier-cell.featured ul li {
+    color: rgba(255,255,255,0.65);
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  .tier-cell ul li:last-child { border-bottom: none; }
+
+  /* ── FUNNEL VISUAL ── */
+  .funnel-row {
+    display: flex;
+    align-items: stretch;
+    margin-bottom: 2px;
+    gap: 2px;
+  }
+
+  .funnel-bar {
+    background: var(--white);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+  }
+
+  .funnel-bar.stage-1 { border-left: 4px solid var(--ink); }
+  .funnel-bar.stage-2 { border-left: 4px solid var(--teal); }
+  .funnel-bar.stage-3 { border-left: 4px solid var(--terra); }
+  .funnel-bar.stage-4 { border-left: 4px solid var(--pink); }
+
+  .funnel-bar .stage-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .funnel-bar .stage-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-top: 2px;
+  }
+
+  .funnel-bar .stage-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .funnel-bar .stage-desc {
+    font-size: 12px;
+    color: var(--mid);
+    font-weight: 300;
+    text-align: right;
+  }
+
+  /* ── CHANNEL TABLE ── */
+  .channel-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 28px 0;
+  }
+
+  .channel-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--ink);
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 500;
+  }
+
+  .channel-table td {
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 300;
+    color: #4A4A4A;
+    border-bottom: 1px solid var(--light-rule);
+    vertical-align: top;
+  }
+
+  .channel-table tr:nth-child(even) td { background: var(--off); }
+
+  .channel-table td:first-child {
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 13px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  .tag-high { background: var(--ink); color: var(--white); }
+  .tag-med { background: var(--ash); color: var(--ink); }
+  .tag-low { background: var(--off); color: var(--mid); border: 1px solid var(--light-rule); }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    margin: 32px 0;
+  }
+
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 28px;
+    margin-bottom: 2px;
+  }
+
+  .timeline-period {
+    background: var(--ink);
+    color: var(--white);
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .timeline-period .period-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+
+  .timeline-period .period-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    color: var(--white);
+  }
+
+  .timeline-content {
+    background: var(--white);
+    padding: 20px 24px;
+  }
+
+  .timeline-content .tl-head {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .timeline-content ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .timeline-content ul li {
+    font-size: 13px;
+    font-weight: 300;
+    color: #5A5A5A;
+    padding: 4px 0;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .timeline-content ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--terra);
+    font-size: 10px;
+  }
+
+  /* ── CONTENT PILLARS ── */
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--light-rule);
+    margin: 32px 0;
+  }
+
+  .pillar-cell {
+    background: var(--white);
+    padding: 28px 24px;
+  }
+
+  .pillar-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--ash);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .pillar-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .pillar-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: #5A5A5A;
+    line-height: 1.65;
+    margin: 0;
+    max-width: none;
+  }
+
+  /* ── OBJECTION BLOCK ── */
+  .obj-block {
+    border-left: 3px solid var(--terra);
+    padding: 20px 24px;
+    background: var(--white);
+    margin-bottom: 2px;
+  }
+
+  .obj-q {
+    font-style: italic;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .obj-a {
+    font-size: 13px;
+    font-weight: 300;
+    color: #5A5A5A;
+    line-height: 1.65;
+    margin: 0;
+    max-width: none;
+  }
+
+  /* ── BUDGET VISUAL ── */
+  .budget-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 100px;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .budget-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .budget-bar-wrap {
+    height: 8px;
+    background: var(--ash);
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  .budget-bar-fill {
+    height: 100%;
+    background: var(--ink);
+    transition: width 0.3s;
+  }
+
+  .budget-bar-fill.teal { background: var(--teal); }
+  .budget-bar-fill.terra { background: var(--terra); }
+  .budget-bar-fill.pink { background: var(--pink); }
+
+  .budget-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--mid);
+    text-align: right;
+  }
+
+  /* ── KPI TABLE ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--light-rule);
+    margin: 32px 0;
+  }
+
+  .kpi-cell {
+    background: var(--off);
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .kpi-cell .kpi-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .kpi-cell .kpi-lab {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-top: 8px;
+  }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    background: var(--ink);
+    padding: 56px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .doc-footer .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: rgba(255,255,255,0.12);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .doc-footer .footer-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    line-height: 2;
+    text-align: right;
+  }
+
+  /* ── UTILITY ── */
+  .terra { color: var(--terra); }
+  .teal-c { color: var(--teal); }
+  .accent-rule {
+    width: 40px;
+    height: 3px;
+    background: var(--terra);
+    margin-bottom: 32px;
+  }
+
+  .full-bleed-terra {
+    background: var(--terra);
+    padding: 56px 64px;
+    margin-bottom: 0;
+  }
+
+  .full-bleed-terra .section-title { color: var(--ink); }
+  .full-bleed-terra .label { color: rgba(37,42,52,0.6); }
+  .full-bleed-terra .label::after { background: rgba(37,42,52,0.2); }
+  .full-bleed-terra p { color: rgba(37,42,52,0.8); max-width: 680px; }
+
+  @media (max-width: 768px) {
+    .cover { padding: 40px 32px; }
+    .page { padding: 56px 32px; }
+    .metric-grid { grid-template-columns: repeat(2,1fr); }
+    .tier-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .pillar-grid { grid-template-columns: 1fr; }
+    .intro-bar { grid-template-columns: 1fr; padding: 40px 32px; }
+    .doc-footer { flex-direction: column; gap: 24px; padding: 40px 32px; }
+    .timeline-row { grid-template-columns: 1fr; }
+    .budget-row { grid-template-columns: 160px 1fr 80px; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ COVER ══════════ -->
+<div class="cover">
+  <div class="cover-top">
+    <span class="logo-mark">PONTIS</span>
+    <span class="cover-tag">Confidential — Full Fifty Advisory</span>
+  </div>
+
+  <div class="cover-body">
+    <div class="cover-eyebrow">2026 Go-To-Market Strategy</div>
+    <div class="cover-title">BUILT<br>TO<br>WIN</div>
+    <p class="cover-sub">A comprehensive marketing plan for acquiring, converting, and retaining mid-tier BJJ academy owners as private label partners.</p>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-meta">
+      Prepared for: Jeff Huang + Fiona Geisinger<br>
+      Prepared by: Chris Johnson / Full Fifty<br>
+      Date: April 2026
+    </div>
+    <div class="cover-prepared">
+      Revenue Target: $600K<br>
+      Primary Channel: B2B Private Label<br>
+      Focus Segment: Mid-Tier Academies
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ INTRO BAR ══════════ -->
+<div class="intro-bar">
+  <div class="intro-bar-left">
+    <div class="eyebrow">Executive Summary</div>
+    <p>Pontis is not a gear company. It is a revenue enablement partner for BJJ academies. This plan is built around that truth. Mid-tier academies with 50 to 150 active students represent the most scalable, profitable, and replicable client segment available today. They have sufficient volume to justify private label, real pain around gear quality and brand identity, and the operational bandwidth to execute. This plan tells Pontis exactly how to reach them, convert them, and keep them.</p>
+  </div>
+  <div class="intro-bar-right">
+    <div class="big-stat">
+      <div class="val">$10K</div>
+      <div class="desc">Average Deal Value (AOV)</div>
+    </div>
+    <div class="big-stat">
+      <div class="val">42–43%</div>
+      <div class="desc">Gross Margin</div>
+    </div>
+    <div class="big-stat">
+      <div class="val">6</div>
+      <div class="desc">Target Closed Deals / Month</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SECTION 1: SITUATION ══════════ -->
+<div class="page">
+  <div class="section-block">
+    <div class="label">01 — Where We Are</div>
+    <h1 class="section-title">SITUATION<br>ANALYSIS</h1>
+    <div class="accent-rule"></div>
+
+    <div class="metric-grid">
+      <div class="metric-cell">
+        <div class="val accent">$600K</div>
+        <div class="lab">2026 Revenue Target</div>
+      </div>
+      <div class="metric-cell">
+        <div class="val">43%</div>
+        <div class="lab">Product Gross Margin</div>
+      </div>
+      <div class="metric-cell">
+        <div class="val teal">$50K</div>
+        <div class="lab">Annual Marketing Budget</div>
+      </div>
+      <div class="metric-cell">
+        <div class="val">5x</div>
+        <div class="lab">Target Return on Ad Spend</div>
+      </div>
+    </div>
+
+    <h2 class="sub-title">The Business We Are Building</h2>
+    <p>Pontis is a private label manufacturing and brand partner for BJJ and martial arts academies. Revenue flows from three channels: B2B private label orders (the core), limited drop releases, and aspirational collaborative pieces. The primary channel drives margin. The other two build culture and pull demand into the funnel.</p>
+    <p>The 2026 goal of $600,000 in revenue is achievable with six closed private label accounts per month at a $10,000 average deal value. That is not a volume game. It is a qualification and conversion game.</p>
+
+    <h2 class="sub-title">The Market Reality</h2>
+    <div class="two-col">
+      <div>
+        <h3 class="minor-head">The Opportunity</h3>
+        <p>Most BJJ academies source gear reactively, from Pakistan-based suppliers at roughly $40 per gi, and absorb the downstream problems: inconsistent quality, poor service, and no brand differentiation. The hidden cost of cheap gear is high. Returns, reorders, and member churn from poor product experience erode the apparent savings. Academy owners who understand this are already predisposed to a better solution.</p>
+      </div>
+      <div>
+        <h3 class="minor-head">The Competition</h3>
+        <p>The primary competitive threat is low-cost Pakistani GI suppliers. Their advantage is price. Their liabilities are quality variance, slow response, no design service, and zero brand-building for the academy. Pontis wins when the conversation shifts from unit cost to total outcome. The playbook already articulates this well. The job of marketing is to get the right prospects into that conversation.</p>
+      </div>
+    </div>
+
+    <h2 class="sub-title">Key Structural Constraints</h2>
+    <p>Two constraints will shape every decision in this plan. First, cash flow is lean in the early stage. Marketing spend must be timed carefully to avoid gaps between outflows and inflows. Second, if multiple large enterprise accounts close simultaneously, factory capacity becomes a constraint. The focus on mid-tier accounts is partly a risk management choice: it creates predictable, staggered production demand.</p>
+  </div>
+
+<!-- ══════════ SECTION 2: POSITIONING ══════════ -->
+  <div class="section-block">
+    <div class="label">02 — How We Win</div>
+    <h1 class="section-title">POSITIONING</h1>
+    <div class="accent-rule"></div>
+
+    <div class="position-card">
+      <div class="statement">
+        For mid-tier BJJ academy owners who are frustrated with cheap gear that undermines their brand, <strong>Pontis is the private label partner</strong> that turns apparel into a recurring revenue stream, not a recurring headache.
+      </div>
+      <div class="note">Core Positioning Statement — Internal Reference</div>
+    </div>
+
+    <h2 class="sub-title">The Reframe That Changes Everything</h2>
+    <p>Most academies treat gear as an expense line. Pontis's job is to reframe it as a revenue program. This is not semantics. It changes what a prospect compares Pontis to. They stop comparing cost-per-unit to a Pakistani supplier. They start evaluating projected sell-through revenue, reduced returns, member retention impact, and brand identity value. That is a different conversation, and Pontis wins it decisively.</p>
+
+    <h2 class="sub-title">Proof Points That Matter to Mid-Tier Owners</h2>
+    <div class="two-col">
+      <div>
+        <h3 class="minor-head">Quality + Production Credibility</h3>
+        <p>Pontis uses the same factory infrastructure as established premium brands. This is not a new company learning the craft. The founding team has deep apparel industry experience. Lead with that, not company age.</p>
+        <h3 class="minor-head">Design Credibility</h3>
+        <p>The Jasper Wong brand identity is a genuine differentiator. Mid-tier academies want gear that looks as good as the big brands. Pontis can deliver that at accessible MOQ levels. Show it visually, consistently.</p>
+      </div>
+      <div>
+        <h3 class="minor-head">Sell-Through Reality</h3>
+        <p>The playbook data is compelling: Pontis accounts typically see 75% sell-through, which is the reorder trigger point. That stat reframes risk entirely. Pair it with the ROI calculator in every sales conversation.</p>
+        <h3 class="minor-head">Partnership, Not Vendor</h3>
+        <p>The white-glove service model, design collaboration process, and ongoing account support are structural advantages over transactional suppliers. Communicate them as features, not just pleasantries.</p>
+      </div>
+    </div>
+
+    <h2 class="sub-title">Messaging Hierarchy</h2>
+    <p>Lead with outcome. Follow with proof. Close with process. In that order, every time.</p>
+
+    <div class="obj-block">
+      <div class="obj-q">Lead: "Your academy's gear should pay for your growth."</div>
+      <div class="obj-a">This is the hook that separates Pontis from every commodity supplier. It speaks to how the academy owner thinks about their P&L, not how they think about inventory.</div>
+    </div>
+    <div class="obj-block">
+      <div class="obj-q">Proof: Quality, sell-through data, design credibility, factory lineage.</div>
+      <div class="obj-a">Back the claim with specifics. The 75% typical sell-through rate, the factory pedigree, the Jasper Wong design process. These reduce perceived risk for the owner who is weighing the decision.</div>
+    </div>
+    <div class="obj-block">
+      <div class="obj-q">Close: Show the process. Make it feel effortless to start.</div>
+      <div class="obj-a">The private label process map exists. The playbook is built. The ROI calculator is live. The prospect should feel like the hard work is already done and Pontis carries the operational load.</div>
+    </div>
+  </div>
+
+<!-- ══════════ SECTION 3: TARGET AUDIENCE ══════════ -->
+  <div class="section-block">
+    <div class="label">03 — Who We Sell To</div>
+    <h1 class="section-title">TARGET<br>AUDIENCE</h1>
+    <div class="accent-rule"></div>
+
+    <p>The primary target is the owner or head instructor of a mid-tier BJJ academy: 50 to 150 active students, one to three mat locations, generating between $150K and $500K in annual revenue from memberships and programming. They are growth-oriented but operationally stretched. They care deeply about their brand and culture, but have limited time to manage complex supplier relationships.</p>
+
+    <div class="tier-grid">
+      <div class="tier-cell">
+        <div class="tier-tag">Tier 01</div>
+        <div class="tier-name">Small Academies</div>
+        <p>Under 50 active students. Self-service model, faster turnaround, lower AOV. Potential loss-leaders for volume. Margin must be monitored carefully.</p>
+        <ul>
+          <li>Priority: Secondary</li>
+          <li>AOV: $3K–$6K</li>
+          <li>Sales effort: Automated</li>
+          <li>Service level: Self-serve</li>
+        </ul>
+      </div>
+      <div class="tier-cell featured">
+        <div class="tier-tag">Tier 02 — Primary Focus</div>
+        <div class="tier-name">Mid-Size Academies</div>
+        <p>50 to 150 students. Bread-and-butter accounts. Sufficient volume to justify private label economics. Open to brand-building conversations. Reorder predictably.</p>
+        <ul>
+          <li>Priority: Primary</li>
+          <li>AOV: $7K–$15K</li>
+          <li>Sales effort: Consultative</li>
+          <li>Service level: High-touch</li>
+        </ul>
+      </div>
+      <div class="tier-cell">
+        <div class="tier-tag">Tier 03</div>
+        <div class="tier-name">Enterprise / Aspirational</div>
+        <p>Large academies, regional chains, or brand collaborations and art pieces. Premium pricing, white-glove treatment, but complex sales cycles and capacity risk.</p>
+        <ul>
+          <li>Priority: Selective</li>
+          <li>AOV: $20K+</li>
+          <li>Sales effort: Relationship</li>
+          <li>Service level: Custom</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="sub-title">Psychographic Profile: The Mid-Tier Owner</h2>
+    <div class="two-col">
+      <div>
+        <h3 class="minor-head">What They Think About</h3>
+        <p>Member retention. Recruitment of new students. Building a team culture that competes at tournaments. Running a cleaner, more professional operation than when they started. They are often instructor-first and business-second by disposition, which means they respond to peers, credible instructors, and community proof over traditional advertising.</p>
+      </div>
+      <div>
+        <h3 class="minor-head">What They Fear</h3>
+        <p>Buying inventory that does not sell. Trusting a new vendor who disappears after payment. Paying premium prices for gear that embarrasses the academy. These are the three objection categories the playbook identifies: risk, trust, and value clarity. Every marketing touchpoint should preemptively defuse one of these fears.</p>
+      </div>
+    </div>
+
+    <h2 class="sub-title">Behavioral Signals Worth Targeting</h2>
+    <p>Mid-tier owners who are actively looking for a private label solution exhibit identifiable signals: they are posting about team gear needs on social media, attending regional tournaments with mixed-brand gear, growing student rosters without a uniform solution, or engaging with BJJ business content. These signals should inform how Pontis reaches them through both paid and organic channels.</p>
+  </div>
+
+<!-- ══════════ SECTION 4: LEAD GEN & FUNNEL ══════════ -->
+  <div class="section-block">
+    <div class="label">04 — How We Fill the Funnel</div>
+    <h1 class="section-title">LEAD<br>GENERATION</h1>
+    <div class="accent-rule"></div>
+
+    <p>The funnel target is 100 qualified leads per month converting to 6 closed accounts. Current assumptions model 35% MQL rate and a 30% SQL-to-close rate. The highest-leverage intervention is not lead volume. It is MQL quality. Improving qualification sharpens sales focus on accounts that are genuinely ready to buy, reducing wasted cycles on unqualified prospects.</p>
+
+    <div class="timeline">
+      <div class="funnel-row">
+        <div class="funnel-bar stage-1">
+          <div>
+            <div class="stage-label">Stage 01</div>
+            <div class="stage-name">Raw Leads</div>
+          </div>
+          <div>
+            <div class="stage-num">100</div>
+            <div class="stage-desc">Monthly target<br>All sources</div>
+          </div>
+        </div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-bar stage-2">
+          <div>
+            <div class="stage-label">Stage 02</div>
+            <div class="stage-name">Marketing Qualified Leads</div>
+          </div>
+          <div>
+            <div class="stage-num">35</div>
+            <div class="stage-desc">35% conversion<br>Pre-call education filter</div>
+          </div>
+        </div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-bar stage-3">
+          <div>
+            <div class="stage-label">Stage 03</div>
+            <div class="stage-name">Sales Qualified Leads</div>
+          </div>
+          <div>
+            <div class="stage-num">19</div>
+            <div class="stage-desc">~54% MQL-to-SQL<br>Discovery call completed</div>
+          </div>
+        </div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-bar stage-4">
+          <div>
+            <div class="stage-label">Stage 04</div>
+            <div class="stage-name">Closed Accounts</div>
+          </div>
+          <div>
+            <div class="stage-num">6</div>
+            <div class="stage-desc">30% close rate<br>$10K avg. deal value</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sub-title">Lead Generation Channels</h2>
+
+    <table class="channel-table">
+      <thead>
+        <tr>
+          <th>Channel</th>
+          <th>Mechanism</th>
+          <th>Priority</th>
+          <th>Cost Profile</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>BJJ Link Integration</td>
+          <td>Affiliate marketing and direct ordering integration. ~250 academies currently on platform. High-intent audience with zero cold outreach friction.</td>
+          <td><span class="tag tag-high">High</span></td>
+          <td>Low</td>
+        </tr>
+        <tr>
+          <td>Jeffrey's Network + Teaching</td>
+          <td>Jiu Jitsu class at private label account gym creates organic content, credibility, and warm referral opportunities with practitioners and gym owners.</td>
+          <td><span class="tag tag-high">High</span></td>
+          <td>None</td>
+        </tr>
+        <tr>
+          <td>Outbound Cold Email + CRM</td>
+          <td>Adio-based sales sequences targeting mid-tier academy owners. Automated nurture flows with light friction qualification. Integrated with Klaviyo for campaign coordination.</td>
+          <td><span class="tag tag-high">High</span></td>
+          <td>Low-Medium</td>
+        </tr>
+        <tr>
+          <td>Content + Social Proof</td>
+          <td>Studio video content highlighting brand story, product quality, and academy partner outcomes. Instagram and YouTube as primary distribution channels. SEO-adjacent.</td>
+          <td><span class="tag tag-med">Medium</span></td>
+          <td>Low</td>
+        </tr>
+        <tr>
+          <td>Events and Competitions</td>
+          <td>Presence at regional BJJ competitions. Treats events as marketing tools for lead generation rather than profit centers. February and May alignment with major competition calendar.</td>
+          <td><span class="tag tag-med">Medium</span></td>
+          <td>Medium</td>
+        </tr>
+        <tr>
+          <td>Academy-Owner Camps</td>
+          <td>Marcelo-style academy-owner-focused camp as a concentrated sales event. Attendance is pre-qualified by nature. Converts at higher rates than cold channels.</td>
+          <td><span class="tag tag-med">Medium</span></td>
+          <td>Medium</td>
+        </tr>
+        <tr>
+          <td>Paid Digital (Phase 2)</td>
+          <td>Targeted social ads to BJJ academy owner audiences once creative and landing pages are proven organically. Target 5x MER minimum before scaling spend.</td>
+          <td><span class="tag tag-low">Phase 2</span></td>
+          <td>Variable</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="sub-title">Lead Qualification Mechanism</h2>
+    <p>The current risk is a binary one: too much friction on the lead capture form scares off qualified mid-tier owners who are evaluating multiple options; too little friction floods the pipeline with unqualified contacts and burns sales time. The solution is a pre-call education sequence.</p>
+    <p>Before any sales call, prospects receive a short automated video (3 to 5 minutes) that explains the private label model, addresses the three core objection categories, and asks three to four qualifying questions. Only prospects who complete the sequence and meet minimum criteria advance to a live conversation. This protects sales time without adding a cold barrier to entry.</p>
+
+    <h2 class="sub-title">CRM and Automation Stack</h2>
+    <p>Adio or equivalent CRM handles lead sequencing, pipeline tracking, and automated email flows. Klaviyo manages broadcast campaigns and account nurturing post-close. The two systems should integrate so that closed accounts receive onboarding sequences without manual handoff. Targeting 1,000 leads managed monthly through automated workflows, with sales reps spending time only on SQLs.</p>
+  </div>
+
+<!-- ══════════ SECTION 5: CONTENT STRATEGY ══════════ -->
+  <div class="section-block">
+    <div class="label">05 — What We Publish</div>
+    <h1 class="section-title">CONTENT<br>STRATEGY</h1>
+    <div class="accent-rule"></div>
+
+    <p>Content for Pontis serves two purposes: it builds trust with prospects who are evaluating the brand for the first time, and it reduces sales friction by answering objections before the first conversation happens. Every piece of content should be traceable to one of these functions. Content that does neither is not worth producing at this stage.</p>
+
+    <div class="pillar-grid">
+      <div class="pillar-cell">
+        <div class="pillar-num">01</div>
+        <div class="pillar-title">Product Quality Proof</div>
+        <p class="pillar-desc">Studio-quality video and photography that shows the gi up close: stitching, GSM weight, embroidery finish, fit on real athletes. This is the primary antidote to the "we haven't heard of Pontis" objection. Show the product as premium without telling people it is premium.</p>
+      </div>
+      <div class="pillar-cell">
+        <div class="pillar-num">02</div>
+        <div class="pillar-title">Academy Partner Stories</div>
+        <p class="pillar-desc">Document the journey of real private label partners from first inquiry through product delivery, showing sell-through outcomes. Social proof from peer academy owners is the most credible form of marketing available to Pontis. Prioritize video format.</p>
+      </div>
+      <div class="pillar-cell">
+        <div class="pillar-num">03</div>
+        <div class="pillar-title">Revenue Enablement Education</div>
+        <p class="pillar-desc">Short-form content that teaches academy owners how to think about gear as a revenue line: sell-through modeling, pricing for members, building team identity through apparel. Positions Pontis as an expert, not just a vendor.</p>
+      </div>
+      <div class="pillar-cell">
+        <div class="pillar-num">04</div>
+        <div class="pillar-title">Design and Craft Process</div>
+        <p class="pillar-desc">Behind-the-scenes content featuring Jasper Wong's design process, factory production, and the collaborative custom design experience. This content is unique to Pontis and impossible for commodity suppliers to replicate.</p>
+      </div>
+      <div class="pillar-cell">
+        <div class="pillar-num">05</div>
+        <div class="pillar-title">Community and Culture</div>
+        <p class="pillar-desc">Jeffrey's teaching content, competition coverage, athlete relationships, and community moments. Builds the emotional layer of the brand. Mid-tier owners need to believe Pontis understands the culture before they trust it with their brand identity.</p>
+      </div>
+      <div class="pillar-cell">
+        <div class="pillar-num">06</div>
+        <div class="pillar-title">Advisory + Thought Leadership</div>
+        <p class="pillar-desc">Build toward an advisory council of respected athlete sponsors through events and content. Credibility by association with known names in the sport increases conversion rates for prospects who evaluate by community standing.</p>
+      </div>
+    </div>
+
+    <h2 class="sub-title">Production Priority and Format</h2>
+    <p>The single highest-leverage content investment right now is a short studio brand video: 60 to 90 seconds that communicates the Pontis value proposition visually, with no voiceover narration. Show the product, show the design process, show an academy wearing it. This video serves as the anchor for all paid distribution, the pre-call education sequence, and the website hero.</p>
+    <p>Secondary priority is a repeatable short-form video format built from Jeffrey's teaching and community access. This content costs near zero to produce and builds the emotional credibility that product content cannot provide alone.</p>
+  </div>
+
+<!-- ══════════ SECTION 6: OBJECTION HANDLING ══════════ -->
+  <div class="section-block">
+    <div class="label">06 — Handling Resistance</div>
+    <h1 class="section-title">OBJECTION<br>PLAYBOOK</h1>
+    <div class="accent-rule"></div>
+
+    <p>The private label playbook identifies three categories of sales objections. All marketing and sales materials should be built with these in mind. Removing objections before the sales call is the most efficient way to improve close rates.</p>
+
+    <h2 class="sub-title">Category 1: Risk (Money, Inventory, Execution)</h2>
+
+    <div class="obj-block">
+      <div class="obj-q">"Your pricing is higher than other companies."</div>
+      <div class="obj-a">Reframe from unit cost to sell-through outcome. Higher-quality gear sells longer, discounts less, and generates fewer costly returns. At 75% typical sell-through, Pontis accounts consistently exceed break-even and move into profit. Show the ROI calculator. Ask the prospect: "What does unsold cheap gear actually cost you?"</div>
+    </div>
+
+    <div class="obj-block">
+      <div class="obj-q">"We are worried our members won't buy at those prices."</div>
+      <div class="obj-a">Academy members do not shop price like consumers do. They follow instructor cues, buy for team identity, and respond to limited drops and tournament prep cycles. The built-in demand from new enrollments, belt promotions, and competition teams creates recurring pull that does not depend on price sensitivity.</div>
+    </div>
+
+    <h2 class="sub-title">Category 2: Trust (New Brand, Reliability, Experience)</h2>
+
+    <div class="obj-block">
+      <div class="obj-q">"We have never heard of Pontis before."</div>
+      <div class="obj-a">Pontis is new as a brand, not new to the work. The founding team comes from the BJJ apparel industry and uses the same factories and production standards as established brands. Lead with industry experience. Show partner logos, factory credentials, and the Jasper Wong design partnership. Trust is built through proof, not longevity.</div>
+    </div>
+
+    <div class="obj-block">
+      <div class="obj-q">"How do we know you will deliver on time and on spec?"</div>
+      <div class="obj-a">Walk the prospect through the Private Label Process Map explicitly. Show them exactly what happens between order and delivery, with realistic timelines. Offer to connect them with an existing partner academy for a peer reference. Transparency about the process is itself a differentiator from opaque suppliers.</div>
+    </div>
+
+    <h2 class="sub-title">Category 3: Value Clarity (Why Premium, Long-Term vs. Short-Term)</h2>
+
+    <div class="obj-block">
+      <div class="obj-q">"Can't we get similar quality for less elsewhere?"</div>
+      <div class="obj-a">Define "similar." If similar means same GSM, same embroidery quality, same fit consistency, same design service, same response time, and same brand partner relationship, that competitor does not exist at the price points being compared. The market conflates cheap gear with comparable gear. Make the distinction vivid and specific.</div>
+    </div>
+
+    <div class="obj-block">
+      <div class="obj-q">"This feels like a big commitment for an academy our size."</div>
+      <div class="obj-a">The minimum order structure, sell-through model, and ROI calculator exist precisely to reduce this perception. Unsold inventory is not loss; it is delayed profit that becomes onboarding gear, event merch, and online revenue. Frame the initial order as an investment with a clear path to recovery, not a gamble.</div>
+    </div>
+  </div>
+
+<!-- ══════════ SECTION 7: TIMELINE ══════════ -->
+  <div class="section-block">
+    <div class="label">07 — When We Execute</div>
+    <h1 class="section-title">2026<br>ROADMAP</h1>
+    <div class="accent-rule"></div>
+
+    <p>The plan operates in three phases across 2026. Phase one is foundation: getting the lead generation engine, content, and sales infrastructure operational. Phase two is acceleration: scaling what is working and refining based on real funnel data. Phase three is optimization: improving unit economics and expanding into adjacent channels.</p>
+
+    <div class="timeline">
+      <div class="timeline-row">
+        <div class="timeline-period">
+          <div class="period-label">Q1 2026</div>
+          <div class="period-name">Foundation</div>
+        </div>
+        <div class="timeline-content">
+          <div class="tl-head">Build the Machine</div>
+          <ul>
+            <li>Finalize and publish the Pontis website with lead capture and qualification pop-ups</li>
+            <li>Set up Adio CRM with automated sales sequences and lead scoring</li>
+            <li>Integrate Klaviyo for post-lead nurturing and closed account onboarding</li>
+            <li>Produce brand studio video: 60 to 90 second anchor creative</li>
+            <li>Launch BJJ Link affiliate integration for direct academy ordering</li>
+            <li>Develop pricing tier communication and competitive positioning materials</li>
+            <li>Publish ROI calculator and Private Label Process Map as lead magnets</li>
+            <li>Begin outbound cold email campaigns to mid-tier academy owners</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="timeline-period">
+          <div class="period-label">Feb 2026</div>
+          <div class="period-name">Event Push</div>
+        </div>
+        <div class="timeline-content">
+          <div class="tl-head">Competition Season Activation</div>
+          <ul>
+            <li>Major marketing event presence aligned to competition calendar</li>
+            <li>Live product demonstrations and private label consultations on-site</li>
+            <li>Capture email leads and schedule post-event discovery calls via automated sequence</li>
+            <li>Content production: film athlete and partner content for 6-week social series</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="timeline-period">
+          <div class="period-label">Q2 2026</div>
+          <div class="period-name">Acceleration</div>
+        </div>
+        <div class="timeline-content">
+          <div class="tl-head">Scale What Is Working</div>
+          <ul>
+            <li>Review funnel conversion data: lead-to-MQL, MQL-to-SQL, SQL-to-close</li>
+            <li>Identify the highest-converting lead sources and reallocate budget accordingly</li>
+            <li>Launch academy-owner focused camp as concentrated sales event (Marcelo camp model)</li>
+            <li>Begin testing paid social targeting BJJ academy owner audiences</li>
+            <li>Publish first partner academy case studies with sell-through data</li>
+            <li>Expand content frequency on Instagram and YouTube based on Q1 engagement data</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="timeline-period">
+          <div class="period-label">May 2026</div>
+          <div class="period-name">Event Push</div>
+        </div>
+        <div class="timeline-content">
+          <div class="tl-head">Second Major Competition Activation</div>
+          <ul>
+            <li>Repeat and iterate on February event playbook with refined messaging</li>
+            <li>Showcase Q1 partner academy outcomes as live social proof</li>
+            <li>Drive pre-summer order cycle for academies planning back-to-school enrollment pushes</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="timeline-period">
+          <div class="period-label">Q3–Q4 2026</div>
+          <div class="period-name">Optimize</div>
+        </div>
+        <div class="timeline-content">
+          <div class="tl-head">Efficiency and Expansion</div>
+          <ul>
+            <li>Hit $600K revenue target run rate through consistent 6 closes per month</li>
+            <li>Introduce advisory council program with athlete sponsor credibility track</li>
+            <li>Evaluate BJJ Link direct ordering integration for Phase 2 platform expansion</li>
+            <li>Build reorder automation flows for existing private label accounts</li>
+            <li>Assess 2027 evolution toward sales enablement platform model for gyms</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- ══════════ SECTION 8: BUDGET ══════════ -->
+  <div class="section-block">
+    <div class="label">08 — How We Spend</div>
+    <h1 class="section-title">BUDGET<br>ALLOCATION</h1>
+    <div class="accent-rule"></div>
+
+    <p>The $50,000 annual marketing budget is weighted toward the highest-leverage, lowest-cash-risk activities in Q1 and Q2, before paid advertising is layered in. The guiding principle is to prove organic and outbound channels first, then scale what converts with paid capital.</p>
+
+    <div class="metric-grid">
+      <div class="metric-cell">
+        <div class="val accent">$50K</div>
+        <div class="lab">Annual Budget</div>
+      </div>
+      <div class="metric-cell">
+        <div class="val">5x</div>
+        <div class="lab">Minimum Target MER</div>
+      </div>
+      <div class="metric-cell">
+        <div class="val teal">2.44x</div>
+        <div class="lab">Break-Even MER</div>
+      </div>
+      <div class="metric-cell">
+        <div class="val">$4,094</div>
+        <div class="lab">Margin Remaining After COGS</div>
+      </div>
+    </div>
+
+    <h2 class="sub-title">Budget Distribution</h2>
+
+    <div style="margin: 32px 0;">
+      <div class="budget-row">
+        <div class="budget-label">Content Production</div>
+        <div class="budget-bar-wrap"><div class="budget-bar-fill" style="width: 38%;"></div></div>
+        <div class="budget-val">$19,000</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-label">Events + Activations</div>
+        <div class="budget-bar-wrap"><div class="budget-bar-fill teal" style="width: 28%;"></div></div>
+        <div class="budget-val">$14,000</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-label">CRM + Automation</div>
+        <div class="budget-bar-wrap"><div class="budget-bar-fill terra" style="width: 12%;"></div></div>
+        <div class="budget-val">$6,000</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-label">Paid Digital (Phase 2)</div>
+        <div class="budget-bar-wrap"><div class="budget-bar-fill pink" style="width: 14%;"></div></div>
+        <div class="budget-val">$7,000</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-label">Contingency / Test</div>
+        <div class="budget-bar-wrap"><div class="budget-bar-fill" style="width: 8%; background: var(--ash);"></div></div>
+        <div class="budget-val">$4,000</div>
+      </div>
+    </div>
+
+    <h2 class="sub-title">Spend Timing Principle</h2>
+    <p>Marketing cash outflows must be coordinated with revenue inflows. Large event spend (February, May) should be preceded by confirmed accounts in the pipeline, not preceded only by speculative lead generation. This requires Fiona's cash flow model to be updated monthly with marketing actuals. Events classified as sales events (profit center) versus marketing events (expense) must be tracked separately to avoid misattributing spend.</p>
+  </div>
+
+<!-- ══════════ SECTION 9: KPIs ══════════ -->
+  <div class="section-block">
+    <div class="label">09 — How We Measure</div>
+    <h1 class="section-title">KPIs +<br>SUCCESS</h1>
+    <div class="accent-rule"></div>
+
+    <p>Success is measured at three levels: business outcomes (revenue, margin), funnel health (lead volume, conversion rates), and channel efficiency (cost per lead, cost per acquisition). All three must be tracked monthly. If revenue is on track but funnel health is deteriorating, there is a lag problem building. If funnel health is strong but revenue is lagging, the close rate is the constraint.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi-cell">
+        <div class="kpi-num">$600K</div>
+        <div class="kpi-lab">2026 Revenue Target</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-num">6</div>
+        <div class="kpi-lab">Closed Accounts / Month</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-num">30%</div>
+        <div class="kpi-lab">SQL Close Rate Target</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-num">100</div>
+        <div class="kpi-lab">Monthly Leads (Target)</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-num">5x</div>
+        <div class="kpi-lab">Marketing Efficiency Ratio</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-num">75%</div>
+        <div class="kpi-lab">Target Account Sell-Through</div>
+      </div>
+    </div>
+
+    <h2 class="sub-title">Monthly Review Cadence</h2>
+    <table class="channel-table">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Frequency</th>
+          <th>Owner</th>
+          <th>Decision Trigger</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Lead Volume by Channel</td>
+          <td>Weekly</td>
+          <td>Fiona</td>
+          <td>Below 80 leads in a month: increase outbound cadence</td>
+        </tr>
+        <tr>
+          <td>MQL Rate</td>
+          <td>Monthly</td>
+          <td>Jeff + Fiona</td>
+          <td>Below 30%: review qualification criteria and pre-call sequence</td>
+        </tr>
+        <tr>
+          <td>SQL Close Rate</td>
+          <td>Monthly</td>
+          <td>Jeff</td>
+          <td>Below 25%: review sales conversation structure and objection response</td>
+        </tr>
+        <tr>
+          <td>Revenue vs. Plan</td>
+          <td>Monthly</td>
+          <td>Jeff</td>
+          <td>Below $40K/month in Q2+: escalate to strategy review</td>
+        </tr>
+        <tr>
+          <td>Cash Flow vs. Marketing Spend</td>
+          <td>Monthly</td>
+          <td>Fiona</td>
+          <td>Marketing outflows exceeding 12% of trailing revenue: pause paid channels</td>
+        </tr>
+        <tr>
+          <td>Account Sell-Through Rate</td>
+          <td>Quarterly</td>
+          <td>Jeff</td>
+          <td>Below 65%: review product mix, pricing support, and reorder triggers</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+<!-- ══════════ SECTION 10: RISKS ══════════ -->
+  <div class="section-block">
+    <div class="label">10 — What Could Go Wrong</div>
+    <h1 class="section-title">RISK<br>REGISTER</h1>
+    <div class="accent-rule"></div>
+
+    <table class="channel-table">
+      <thead>
+        <tr>
+          <th>Risk</th>
+          <th>Likelihood</th>
+          <th>Mitigation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Lead qualification too aggressive: scares off mid-tier prospects</td>
+          <td><span class="tag tag-med">Medium</span></td>
+          <td>A/B test friction level on qualification form. Monitor drop-off rates. Keep entry point simple; add depth in the pre-call sequence, not the initial form.</td>
+        </tr>
+        <tr>
+          <td>Cash flow gap between marketing spend and revenue inflow</td>
+          <td><span class="tag tag-high">High</span></td>
+          <td>Align event spend timing to pipeline visibility. Maintain 30-day marketing expense reserve. Track outflows and inflows in the Fiona model weekly, not monthly.</td>
+        </tr>
+        <tr>
+          <td>Multiple large enterprise leads close simultaneously, creating capacity strain</td>
+          <td><span class="tag tag-low">Low</span></td>
+          <td>Prioritize mid-tier accounts in Q1 and Q2. Stagger enterprise conversations intentionally. Communicate with Imran and factory partners proactively when pipeline signals large orders.</td>
+        </tr>
+        <tr>
+          <td>Price pressure from Pakistan suppliers causes mid-tier prospects to stall</td>
+          <td><span class="tag tag-high">High</span></td>
+          <td>Lead with outcome data, not price defense. Make the ROI calculator the first artifact in every sales conversation. Ensure all sales team members are fluent in the sell-through reframe.</td>
+        </tr>
+        <tr>
+          <td>Content volume insufficient to build meaningful organic presence in 2026</td>
+          <td><span class="tag tag-med">Medium</span></td>
+          <td>Prioritize anchor video first. Use Jeffrey's teaching access as a repeatable, low-cost content source. Do not wait for perfect production; ship consistent content at 80% quality.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+<!-- ══════════ SECTION 11: IMMEDIATE ACTIONS ══════════ -->
+  <div class="section-block" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+    <div class="label">11 — What Happens Next</div>
+    <h1 class="section-title">IMMEDIATE<br>ACTIONS</h1>
+    <div class="accent-rule"></div>
+
+    <p>The following actions are sequenced in order of leverage. The first three unblock everything else. Do not begin event planning, paid advertising, or content scaling until the website, CRM, and anchor video are operational.</p>
+
+    <table class="channel-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Action</th>
+          <th>Owner</th>
+          <th>Timeline</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Finalize website with lead capture, qualification pop-up, and ROI calculator integration</td>
+          <td>Jeff + Jasper's wife</td>
+          <td>Weeks 1–3</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Configure Adio CRM with sales sequences, lead scoring, and Klaviyo integration</td>
+          <td>Fiona + Michael</td>
+          <td>Weeks 1–3</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Produce brand studio video: 60 to 90 second anchor creative for website, paid, and sales deck</td>
+          <td>Jeff + Production Partner</td>
+          <td>Weeks 2–4</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Finalize BJJ Link integration agreement and launch affiliate program</td>
+          <td>Jeff</td>
+          <td>Week 4</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Launch outbound cold email sequence to first 200 mid-tier academy targets</td>
+          <td>Fiona</td>
+          <td>Week 4</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Begin publishing short-form content from Jeffrey's teaching and training environment</td>
+          <td>Jeff</td>
+          <td>Week 2 — ongoing</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Confirm February event plan and budget against current pipeline and cash position</td>
+          <td>Fiona + Jeff</td>
+          <td>Week 2</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>Develop pricing tier one-pager for mid-size and small academy segments</td>
+          <td>Jeff + Chris</td>
+          <td>Week 3</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════ CLOSING STATEMENT ══════════ -->
+<div class="full-bleed-terra">
+  <div style="max-width: 960px; margin: 0 auto; padding: 0 64px;">
+    <div class="label" style="color: rgba(37,42,52,0.55);">Closing Thought</div>
+    <h1 class="section-title" style="color: var(--ink);">THE PRODUCT<br>IS REAL.</h1>
+    <p style="font-size: 18px; font-weight: 300; max-width: 600px; color: rgba(37,42,52,0.8);">Most academy owners have never been offered a partner who genuinely reduces their risk and builds their brand at the same time. Pontis does both. The marketing job is simply to make that obvious, fast, and repeatable. Everything in this plan is built to do exactly that.</p>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<div class="doc-footer">
+  <div class="footer-brand">PONTIS</div>
+  <div class="footer-meta">
+    2026 Go-To-Market Plan<br>
+    Prepared by Full Fifty Advisory<br>
+    Confidential — Not For Distribution<br>
+    April 2026
+  </div>
+</div>
+
+</body>
+</html>
